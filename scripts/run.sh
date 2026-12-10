@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")"
 methods=(baseline grpo grpo_nsd_all grpo_nsd_failed grpo_nsd_zero)
 
 usage() {
-  echo 'Использование: ./run.sh [номер или название эксперимента ...]'
+  echo 'Использование: scripts/run.sh [номер или название эксперимента ...]'
   echo 'Без аргументов — выбор из меню. По умолчанию PROFILE=full, SEEDS=1.'
   local i
   for i in "${!methods[@]}"; do
@@ -36,7 +35,7 @@ for choice in "${choices[@]}"; do
 done
 export PROFILE=${PROFILE:-full}
 echo "PROFILE=$PROFILE SEEDS=${SEEDS:-1}: ${selected[*]}"
-source scripts/lib.sh
+source "$(dirname "$0")/lib.sh"
 SEEDS=${SEEDS:-1}
 for seed in $SEEDS; do
   for exp in "${selected[@]}"; do
